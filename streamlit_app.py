@@ -62,6 +62,8 @@ if uploaded_pdf:
                 # 1️⃣ Load and chunk PDF
                 docs = process_pdf(tmp_dir)
                 chunks = split_documents(docs)
+                if not chunks:
+                    raise ValueError("No text found. Scanned PDFs need OCR first.")
 
                 # 2️⃣ Initialize embedding manager
                 st.session_state["embedding_manager"] = EmbeddingManager()
